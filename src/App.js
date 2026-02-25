@@ -15,7 +15,7 @@ import image7 from './assets/team3.avif';
 import image8 from './assets/team4.avif';
 import image9 from './assets/naveen1.png';
 import image10 from './assets/kalash.png';
-import image11 from './assets/mayur.png';
+import image11 from './assets/Mayur Photo.png';
 import image12 from './assets/devash1.png';
 import FloatingChatbot from './components/FloatingChatbot';
 import { 
@@ -738,215 +738,140 @@ const Services = () => {
 };
 
 const About = () => {
-  const [aboutCursorPosition, setAboutCursorPosition] = useState({ x: 0, y: 0 });
-  const [isAboutCursorVisible, setIsAboutCursorVisible] = useState(false);
-  const [hasFinePointer, setHasFinePointer] = useState(false);
-
-  const stats = [
-    { value: "600+", label: "Global Clients", note: "Long-term partnerships across startups and enterprise teams." },
-    { value: "40+", label: "Markets Served", note: "Delivery coverage across North America, EMEA, and APAC." },
-    { value: "96%", label: "Retention Rate", note: "Consistent outcomes and repeat collaborations year after year." },
-    { value: "24/7", label: "Delivery Rhythm", note: "Distributed teams supporting releases around the clock." },
+  const hubs = [
+    { top: "20%", left: "24%", region: "North America", city: "Austin" },
+    { top: "34%", left: "50%", region: "Europe", city: "Berlin" },
+    { top: "47%", left: "72%", region: "Asia", city: "Singapore" },
   ];
 
-  const regions = [
-    { top: "11%", left: "23%", label: "North America", city: "Toronto / Austin" },
-    { bottom: "28%", left: "29%", label: "South America", city: "Sao Paulo" },
-    { top: "31%", left: "51%", label: "Europe", city: "London / Berlin" },
-    { bottom: "20%", right: "12%", label: "Asia", city: "Singapore / Bangalore" },
+  const highlights = [
+    "Strategy, design, and engineering in one workflow",
+    "Faster releases with transparent execution",
+    "Long-term support after launch",
   ];
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(pointer: fine)");
-    const handlePointerType = () => setHasFinePointer(mediaQuery.matches);
-    handlePointerType();
-
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener("change", handlePointerType);
-      return () => mediaQuery.removeEventListener("change", handlePointerType);
-    }
-
-    mediaQuery.addListener(handlePointerType);
-    return () => mediaQuery.removeListener(handlePointerType);
-  }, []);
-
-  const handleAboutMouseMove = (event) => {
-    if (!hasFinePointer) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    setAboutCursorPosition({
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top,
-    });
-  };
 
   return (
-    <section
-      id="about"
-      className="relative py-28 md:py-32 px-6 md:px-10 lg:px-24 bg-[#10131A] text-white overflow-hidden"
-      onMouseMove={handleAboutMouseMove}
-      onMouseEnter={() => setIsAboutCursorVisible(true)}
-      onMouseLeave={() => setIsAboutCursorVisible(false)}
-    >
-      <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-[760px] h-[360px] bg-[radial-gradient(circle,rgba(41,121,255,0.20)_0%,rgba(41,121,255,0)_72%)]" />
-      <div className="pointer-events-none absolute bottom-0 right-0 w-[440px] h-[260px] bg-[radial-gradient(circle,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0)_70%)]" />
+    <section id="about" className="relative py-28 md:py-32 px-6 md:px-10 lg:px-24 bg-[#0E121A] text-white overflow-hidden">
+      <div className="pointer-events-none absolute -top-20 left-1/3 w-[560px] h-[300px] bg-[radial-gradient(circle,rgba(41,121,255,0.22)_0%,rgba(41,121,255,0)_72%)]" />
+      <div className="pointer-events-none absolute bottom-[-80px] right-[-20px] w-[420px] h-[260px] bg-[radial-gradient(circle,rgba(255,255,255,0.09)_0%,rgba(255,255,255,0)_72%)]" />
 
-      <AnimatePresence>
-        {hasFinePointer && isAboutCursorVisible && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="absolute inset-0 pointer-events-none z-[5] hidden md:block"
-          >
-            <motion.div
-              className="absolute w-44 h-44 rounded-full blur-3xl bg-[radial-gradient(circle,rgba(41,121,255,0.20)_0%,rgba(41,121,255,0)_70%)]"
-              animate={{
-                x: aboutCursorPosition.x - 88,
-                y: aboutCursorPosition.y - 88,
-              }}
-              transition={{ type: "spring", stiffness: 120, damping: 28, mass: 0.9 }}
-            />
-            <motion.div
-              className="absolute w-6 h-6 rounded-full border border-white/55 bg-white/5"
-              animate={{
-                x: aboutCursorPosition.x - 12,
-                y: aboutCursorPosition.y - 12,
-              }}
-              transition={{ type: "spring", stiffness: 300, damping: 30, mass: 0.35 }}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] gap-10 lg:gap-14 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] gap-10 lg:gap-14 items-center">
         <motion.div
-          initial={{ opacity: 0, x: -40 }}
+          initial={{ opacity: 0, x: -25 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative rounded-[36px] border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.03] p-6 md:p-8 shadow-[0_18px_60px_rgba(0,0,0,0.35)] overflow-hidden"
+          transition={{ duration: 0.65 }}
+          className="relative rounded-[30px] border border-white/10 bg-white/[0.03] p-6 md:p-8 overflow-hidden"
         >
-          <div className="absolute -top-20 -right-20 w-52 h-52 rounded-full bg-brand-green/20 blur-3xl" />
-          <div className="absolute -bottom-24 -left-16 w-56 h-56 rounded-full bg-white/10 blur-3xl" />
+          <p className="text-[11px] uppercase tracking-[0.18em] text-white/55 mb-2">Global Delivery Map</p>
+          <h3 className="text-2xl md:text-[30px] font-bold leading-tight mb-5">Connected teams across regions</h3>
 
-          <div className="relative z-10 flex items-start justify-between mb-6">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-white/55 mb-2">Global Delivery Network</p>
-              <h3 className="text-2xl md:text-3xl font-bold leading-tight">Built to ship across time zones</h3>
-            </div>
-            <span className="rounded-full border border-brand-green/35 bg-brand-green/15 px-3 py-1 text-[10px] uppercase tracking-[0.15em] text-brand-green">
-              Live Coverage
-            </span>
-          </div>
-
-          <div className="relative aspect-[16/10] rounded-[26px] border border-white/10 bg-[#0F131D]/80 overflow-hidden">
-            <motion.img
-              initial={{ opacity: 0, scale: 0.94 }}
-              whileInView={{ opacity: 0.28, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1 }}
-              src="https://framerusercontent.com/images/SCp7FO2Vzjb3PBs7DJ2txdvUZPU.png"
-              alt="World Map"
-              className="w-full h-full object-contain p-4"
+          <div className="relative aspect-[16/10] rounded-2xl border border-white/10 bg-[#101622] overflow-hidden">
+            <motion.div
+              className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(41,121,255,0.22)_0%,rgba(41,121,255,0)_52%)]"
+              animate={{ opacity: [0.35, 0.55, 0.35] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             />
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(16,19,28,0.6)_0%,rgba(16,19,28,0.12)_45%,rgba(16,19,28,0.6)_100%)]" />
+            <svg viewBox="0 0 100 50" className="pointer-events-none absolute inset-0 w-full h-full opacity-80">
+              <path d="M22 14 C35 10, 43 14, 50 20" stroke="rgba(41,121,255,0.62)" strokeWidth="0.32" fill="none" />
+              <path d="M50 20 C62 18, 70 22, 78 28" stroke="rgba(41,121,255,0.62)" strokeWidth="0.32" fill="none" />
+            </svg>
+            <motion.div
+              className="absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-brand-green/30 to-transparent blur-xl"
+              animate={{ x: [-120, 520, -120] }}
+              transition={{ duration: 7.5, repeat: Infinity, ease: "linear" }}
+            />
 
-            {regions.map((region, index) => (
+            <img
+              src="https://framerusercontent.com/images/SCp7FO2Vzjb3PBs7DJ2txdvUZPU.png"
+              alt="World map"
+              className="w-full h-full object-contain p-4 opacity-40"
+            />
+
+            {hubs.map((hub, index) => (
               <motion.div
-                key={region.label}
-                initial={{ opacity: 0, y: 14 }}
+                key={hub.region}
+                initial={{ opacity: 0, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.25 + index * 0.14, duration: 0.45 }}
+                transition={{ delay: 0.15 + index * 0.1, duration: 0.35 }}
                 className="group absolute"
-                style={{
-                  top: region.top,
-                  bottom: region.bottom,
-                  left: region.left,
-                  right: region.right,
-                }}
+                style={{ top: hub.top, left: hub.left }}
               >
-                <span className="absolute inset-0 rounded-full bg-brand-green/40 blur-md opacity-0 group-hover:opacity-100 transition duration-300 scale-[2.5]" />
-                <span className="absolute inset-0 rounded-full bg-brand-green/35 animate-ping group-hover:animate-none scale-[1.7]" />
-                <span className="relative block w-3.5 h-3.5 md:w-4 md:h-4 rounded-full bg-brand-green border border-white/70 shadow-[0_0_0_2px_rgba(41,121,255,0.25)] group-hover:shadow-[0_0_24px_rgba(41,121,255,0.95)] transition-all duration-300" />
-
-                <div className="pointer-events-none absolute left-1/2 top-[-10px] -translate-x-1/2 -translate-y-full rounded-xl border border-white/15 bg-[#0D111A]/90 px-3 py-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 whitespace-nowrap">
-                  <p className="text-[11px] font-semibold text-white">{region.label}</p>
-                  <p className="text-[10px] text-white/65">{region.city}</p>
+                <motion.span
+                  className="absolute inset-0 rounded-full bg-brand-green/40"
+                  animate={{ scale: [1, 1.7, 1], opacity: [0.45, 0.05, 0.45] }}
+                  transition={{ duration: 2.6, repeat: Infinity, delay: index * 0.35, ease: "easeInOut" }}
+                />
+                <span className="relative block w-3.5 h-3.5 rounded-full bg-brand-green border border-white/70 shadow-[0_0_14px_rgba(41,121,255,0.75)]" />
+                <div className="pointer-events-none absolute left-1/2 top-[-10px] -translate-x-1/2 -translate-y-full rounded-lg border border-white/15 bg-[#0D111A]/92 px-2.5 py-1.5 opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+                  <p className="text-[10px] font-semibold text-white">{hub.region}</p>
+                  <p className="text-[9px] text-white/65">{hub.city}</p>
                 </div>
               </motion.div>
             ))}
           </div>
 
-          <div className="relative z-10 grid grid-cols-3 gap-3 mt-4">
-            {["AMER", "EMEA", "APAC"].map((zone) => (
-              <div key={zone} className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center">
-                <p className="text-[10px] uppercase tracking-[0.15em] text-white/50">{zone}</p>
-                <p className="text-sm font-semibold text-white mt-1">Active</p>
-              </div>
-            ))}
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center">
+              <p className="text-sm font-semibold text-white">120+</p>
+              <p className="text-[10px] uppercase tracking-[0.12em] text-white/55">Projects</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center">
+              <p className="text-sm font-semibold text-white">24/7</p>
+              <p className="text-[10px] uppercase tracking-[0.12em] text-white/55">Support</p>
+            </div>
           </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 40 }}
+          initial={{ opacity: 0, x: 25 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.65 }}
           className="w-full"
         >
           <p className="text-[11px] uppercase tracking-[0.2em] text-white/50 mb-3">About Cincosol</p>
-          <h2 className="text-4xl md:text-5xl lg:text-[52px] font-bold leading-[1.05] mb-6 font-poppins">
-            We partner with teams
+          <h2 className="text-4xl md:text-5xl lg:text-[52px] font-bold leading-[1.05] mb-5 font-poppins">
+            We create digital products
             <br />
-            worldwide to build
-            <span className="text-brand-green"> digital momentum</span>
+            with speed and clarity
           </h2>
-          <p className="text-white/65 text-base md:text-lg leading-relaxed mb-8 max-w-xl">
-            Our global footprint combines strategic thinking, engineering rigor, and design precision.
-            We build products that launch faster, perform better, and scale with confidence.
+          <p className="text-white/65 text-base md:text-lg leading-relaxed max-w-xl mb-6">
+            We help businesses move from idea to launch with focused strategy, practical design, and reliable engineering.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-            {stats.map((stat, index) => (
+          <div className="space-y-3 mb-7">
+            {highlights.map((item, index) => (
               <motion.div
-                key={stat.label}
-                whileHover={{ y: -4 }}
-                transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                className="rounded-2xl border border-white/10 bg-white/[0.04] p-5"
+                key={item}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.12 + index * 0.1, duration: 0.35 }}
+                className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3"
               >
-                <p className="text-3xl font-bold text-white mb-2">{stat.value}</p>
-                <p className="text-sm font-semibold text-white/85 mb-2">{stat.label}</p>
-                <p className="text-xs text-white/55 leading-relaxed">{stat.note}</p>
+                <span className="w-2 h-2 rounded-full bg-brand-green shrink-0" />
+                <p className="text-sm text-white/80">{item}</p>
               </motion.div>
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3">
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="bg-brand-green text-white px-8 py-3.5 rounded-full font-bold hover:scale-[1.02] hover:shadow-[0_0_20px_#2979FF80] transition-all duration-300"
-            >
-              Start a Project
-            </button>
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="border border-white/20 bg-white/[0.03] text-white px-8 py-3.5 rounded-full font-semibold hover:bg-white/[0.08] transition-all duration-300"
-            >
-              Explore Services
-            </button>
-          </div>
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="bg-brand-green text-white px-8 py-3.5 rounded-full font-bold hover:scale-[1.02] hover:shadow-[0_0_20px_#2979FF80] transition-all duration-300"
+          >
+            Start Your Project
+          </button>
         </motion.div>
       </div>
     </section>
   );
 };
+
 const Portfolio = () => {
   const projects = [
     {
@@ -1177,7 +1102,7 @@ const Footer = () => {
 
   return (
     <footer className="bg-brand-light pt-20">
-      <div className="max-w-7xl mx-auto px-8 lg:px-24">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-24">
         
         {/* --- Top CTA Banner with Contact Form --- */}
         <motion.div 
@@ -1185,19 +1110,19 @@ const Footer = () => {
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="relative bg-brand-dark rounded-[50px] p-8 md:p-16 overflow-hidden z-10"
+          className="relative bg-brand-dark rounded-[28px] sm:rounded-[40px] md:rounded-[50px] p-5 sm:p-7 md:p-12 lg:p-16 overflow-hidden z-10"
         >
           {/* Background Glow Effect - Now using your brand-green */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-brand-green/5 blur-[120px] rounded-full pointer-events-none" />
           
-          <div className="relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+          <div className="relative z-10 grid lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12 items-center">
             
             {/* Left: Text Content */}
-            <div className="text-left">
-              <h2 className="text-white text-3xl md:text-[42px] font-bold font-poppins leading-tight mb-6">
+            <div className="text-center lg:text-left min-w-0">
+              <h2 className="text-white text-[30px] sm:text-4xl md:text-[42px] font-bold font-poppins leading-[1.22] md:leading-[1.18] mb-4 md:mb-6 break-words">
                 Ready to Elevate Your Brand?
               </h2>
-              <p className="text-brand-gray text-base mb-8 max-w-md leading-relaxed">
+              <p className="text-brand-gray text-sm sm:text-base mb-0 lg:mb-8 max-w-md mx-auto lg:mx-0 leading-relaxed break-words">
                 Unlock the full potential of your business with our dynamic digital strategies and innovative solutions.
               </p>
 
@@ -1206,22 +1131,22 @@ const Footer = () => {
             </div>
 
             {/* Right: The Form */}
-            <div className="w-full">
+            <div className="w-full min-w-0">
               {state.succeeded ? (
                 <div className="bg-white/5 border border-brand-green/20 p-10 rounded-[32px] text-center">
                   <p className="text-brand-green font-bold text-xl font-poppins">Thanks for joining!</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:gap-4 w-full">
                   <div className="flex flex-col gap-2">
                     <input
                       id="email"
                       type="email" 
                       name="email"
                       placeholder="Your Email Address"
-                      className="bg-white/5 border border-white/10 rounded-2xl p-4 text-white placeholder:text-gray-500 focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition-all font-poppins"
+                      className="w-full bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 text-base text-white placeholder:text-gray-500 focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition-all font-poppins"
                     />
-                    <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-400 text-xs ml-2" />
+                    <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-400 text-xs ml-1" />
                   </div>
 
                   <div className="flex flex-col gap-2">
@@ -1230,9 +1155,9 @@ const Footer = () => {
                       name="message"
                       placeholder="Your Message"
                       rows="3"
-                      className="bg-white/5 border border-white/10 rounded-2xl p-4 text-white placeholder:text-gray-500 focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition-all font-poppins resize-none"
+                      className="w-full bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 text-base text-white placeholder:text-gray-500 focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition-all font-poppins resize-none"
                     />
-                    <ValidationError prefix="Message" field="message" errors={state.errors} className="text-red-400 text-xs ml-2" />
+                    <ValidationError prefix="Message" field="message" errors={state.errors} className="text-red-400 text-xs ml-1" />
                   </div>
 
                   <motion.button 
@@ -1241,7 +1166,7 @@ const Footer = () => {
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ type: "spring", stiffness: 600, damping: 25 }}
-                    className="bg-brand-green text-white font-bold py-4 rounded-full text-base hover:shadow-lg hover:shadow-brand-green/30 disabled:opacity-50 transition-all font-poppins"
+                    className="w-full bg-brand-green text-white font-bold py-3.5 sm:py-4 rounded-full text-base hover:shadow-lg hover:shadow-brand-green/30 disabled:opacity-50 transition-all font-poppins"
                   >
                     {state.submitting ? "Sending..." : "Send Message"}
                   </motion.button>
